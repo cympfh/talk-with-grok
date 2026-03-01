@@ -92,7 +92,10 @@ impl ElizaClient {
         };
 
         // Send request
-        let client = reqwest::blocking::Client::new();
+        let client = reqwest::blocking::Client::builder()
+            .timeout(std::time::Duration::from_secs(120))
+            .build()
+            .map_err(|e| ElizaError::NetworkError(format!("Failed to build client: {}", e)))?;
         let response = client
             .post(&url)
             .header("Content-Type", "application/json")
@@ -167,7 +170,10 @@ impl ElizaClient {
         );
 
         println!("Saving memory to: {}", url);
-        let client = reqwest::blocking::Client::new();
+        let client = reqwest::blocking::Client::builder()
+            .timeout(std::time::Duration::from_secs(120))
+            .build()
+            .map_err(|e| ElizaError::NetworkError(format!("Failed to build client: {}", e)))?;
         let response = client
             .post(&url)
             .header("Content-Type", "application/json")
