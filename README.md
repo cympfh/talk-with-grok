@@ -1,5 +1,7 @@
 # Eliza Agent
 
+> アーカイブされたプロジェクトです。今後の開発は、 https://github.com/cympfh/winh に統合されます。
+
 VRChat でAIと声で話せる、Windows 用のデスクトップアプリです。
 
 ## できること
